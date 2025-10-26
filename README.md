@@ -1,247 +1,110 @@
-# 🏠 MyHome - Real Estate Web Application
+# 🏠 MyHome — Real Estate Web App
+A full-stack web app for browsing properties to **Buy**, **Rent**, and view **Sold** results, with a simple **enquiry** flow to contact agents. Built with **Node.js + Express**, **SQLite**, and **vanilla HTML/CSS/JS**.
 
-[![Node.js](https://img.shields.io/badge/Node.js-18+-green.svg)](https://nodejs.org/)
-[![Express](https://img.shields.io/badge/Express-5.1.0-blue.svg)](https://expressjs.com/)
-[![SQLite](https://img.shields.io/badge/SQLite-3-lightgrey.svg)](https://www.sqlite.org/)
-[![License](https://img.shields.io/badge/License-ISC-yellow.svg)](LICENSE)
+## 🔗 Repository
+https://github.com/nguyenTran2706/ASD-Advanced-Software-Development
 
-A modern, full-stack real estate web application that enables users to browse, search, and enquire about properties for **Buy**, **Rent**, and **Sold** listings. Built with Node.js, Express, SQLite, and vanilla HTML/CSS/JavaScript.
+## 🚀 How to Run (Step-by-Step)
 
-## 🌟 Features
+1) **Clone & install**
+git clone https://github.com/<your-org>/<your-repo-name>.git
+cd <your-repo-name>
+npm install
 
-### 🏡 Property Management
-- **Property Listings**: Browse properties with advanced filtering (suburb, postcode, price range, bedrooms, property type)
-- **Property Details**: Comprehensive property pages with image galleries, specifications, and pricing
-- **Search & Filter**: Advanced search functionality with multiple filter options
-- **Property Status**: Support for Buy, Rent, and Sold property listings
+2) Start the server (choose one)    
+nodemon app.js or node app.js
 
-### 👤 User Management
-- **User Authentication**: Secure login and registration system
-- **User Profiles**: Manage personal information and preferences
-- **Wishlist**: Save and manage favorite properties
-- **Session Management**: Secure session handling with Express sessions
+3) Open: http://localhost:3000
 
-### 📅 Booking & Enquiries
-- **Property Enquiries**: Contact agents directly through property listings
-- **Inspection Booking**: Schedule property inspections with available time slots
-- **Agent Directory**: Find and connect with real estate agents
+🧭 What’s in the App (Main Functions)
+🛒 Buy
+- Page: frontend/buy.html
+- Lists properties with filters (search by suburb/postcode, type, beds, price).
+- Each card links to a Property Details page (property.html?id=...&status=buy).
 
-### 📱 User Experience
-- **Responsive Design**: Mobile-first design that works on all devices
-- **Interactive UI**: Modern, clean interface with smooth navigation
-- **Image Galleries**: High-quality property image displays
-- **News Section**: Real estate news and market insights
+🏡 Rent
+- Page: frontend/rent.html
+- Same experience as Buy, but shows rental properties.
 
-## 🚀 Quick Start
+🧾 Sold
+- Page: frontend/sold.html
+- Shows recently sold properties for research and comps.
 
-### Prerequisites
-- [Node.js](https://nodejs.org/) (v18 or higher)
-- [npm](https://www.npmjs.com/) (comes with Node.js)
+🏷️ Property Details
+- Page: frontend/property.html
+- Full photo gallery, specs (beds/baths/car spaces), price label (buy/rent/sold aware). Enquire button passes the property id to the enquiry page.
 
-### Installation
+✉️ Enquire (Saves to DB)
+- Page: frontend/enquire.html
+- Submits to POST /api/enquiries and stores the enquiry in SQLite.
+- Auto-fills the property_id from the URL.
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/nguyenTran2706/ASD-Advanced-Software-Development.git
-   cd ASD-Advanced-Software-Development
-   ```
+👤 Find Agent
+- Page: frontend/findAgent.html
+- Basic agent lookup/placeholder to demonstrate navigation and flow.
 
-2. **Install dependencies**
-   ```bash
-   npm install
-   ```
+📰 News
+- Page: frontend/news.html
+- Static news/resources section (placeholder for future integrations).
 
-3. **Initialize the database**
-   ```bash
-   npm run db:seed
-   ```
+📦 Project Structure
 
-4. **Start the development server**
-   ```bash
-   npm run dev
-   # or for production
-   npm start
-   ```
+- app.js                → Express server + static hosting
+- database.js           → SQLite connection & schema (tables incl. enquiries)
+- database.db           → SQLite database file
 
-5. **Open your browser**
-   Navigate to `http://localhost:3000`
+backend/
+- listings.js           → /api/listings (GET filters, GET by id, POST create)
+- properties.js         → /api/properties (demo/aux routes)
+- enquiries.js          → /api/enquiries (POST saves enquiries)
+- auth.js               → (optional) auth endpoints
+- seed_listings.js      → Seeds 50+ properties (rent/buy/sold)
 
-## 📁 Project Structure
+frontend/
+- index.html            → Home
+- buy.html              → Buy listings
+- rent.html             → Rent listings
+- sold.html             → Sold listings
+- property.html         → Property details
+- enquire.html          → Enquiry form
+- login.html            → Login
+- signUp.html           → Sign Up
+- wishlist.html         → Wishlist (optional)
+- findAgent.html        → Find Agent
+- news.html             → News
+- css/style.css         → Styles
 
-```
-├── app.js                 # Express server configuration
-├── database.js            # SQLite database setup and schema
-├── package.json           # Project dependencies and scripts
-├── azure-pipelines.yml    # CI/CD pipeline configuration
-│
-├── backend/               # Server-side logic
-│   ├── auth.js           # Authentication routes
-│   ├── listings.js       # Property listings API
-│   ├── enquiries.js      # Enquiry management
-│   ├── inspections.js    # Inspection booking
-│   ├── profile.js        # User profile management
-│   ├── properties.js     # Property operations
-│   └── validation.js     # Input validation utilities
-│
-├── frontend/              # Client-side application
-│   ├── index.html        # Homepage
-│   ├── buy.html          # Buy listings page
-│   ├── rent.html         # Rent listings page
-│   ├── sold.html         # Sold listings page
-│   ├── property.html     # Property details page
-│   ├── enquire.html      # Enquiry form
-│   ├── login.html        # User login
-│   ├── signUp.html       # User registration
-│   ├── profile.html      # User profile
-│   ├── wishlist.html     # Saved properties
-│   ├── bookInspection.html # Inspection booking
-│   └── js/               # Client-side JavaScript
-│
-├── css/                   # Stylesheets
-│   └── style.css         # Main stylesheet
-│
-├── Assets/                # Static assets
-│   ├── Logo.png          # Application logo
-│   └── [property-images] # Property and UI images
-│
-├── scripts/               # Utility scripts
-│   ├── seed.js           # Database seeding
-│   └── startup.js        # Application startup
-│
-└── test/                  # Test suites
-    ├── enquiries.test.js  # Enquiry functionality tests
-    ├── validation.test.js # Validation tests
-    └── smoke.test.js      # Basic functionality tests
-```
+Assets/                 → Images + logos
+package.json            → Project metadata & dependencies
+README.md               → Documentation
 
-## 🔌 API Endpoints
 
-### Property Listings
-- `GET /api/listings` - Get filtered property listings
-  - Query parameters: `status`, `q`, `type`, `minBeds`, `limit`, `offset`
-- `GET /api/listings/:id` - Get specific property details
-- `POST /api/listings` - Create new property listing
+🔌 Key API Endpoints
+- GET /api/listings?status=buy|rent|sold&q=&type=&minBeds=&limit=&offset=
+- GET /api/listings/:id
+- POST /api/listings
+- Body: { status, address, suburb, postcode, state, price, bedrooms, bathrooms, carspaces, type, image, images[] }
+- POST /api/enquiries
+- Body: { property_id, name, email, phone, message }
 
-### User Management
-- `POST /api/auth/register` - User registration
-- `POST /api/auth/login` - User login
-- `GET /api/profile` - Get user profile
-- `PUT /api/profile` - Update user profile
+## 👥 Team & Responsibilities
 
-### Enquiries & Inspections
-- `POST /api/enquiries` - Submit property enquiry
-- `POST /api/inspections` - Book property inspection
-- `GET /api/inspections` - Get user's inspections
+| Member              | Responsibilities                                                                 |
+|---------------------|---------------------------------------------------------------------------------|
+| Dicky Evaldo      | Implemented **Property Search** (filters by suburb, postcode, budget, amenities) and **Wishlist** features (save/remove properties, view saved properties). |
+| Ron Tran          | Developed **User Login/Signup** and **User Management** (profile details, authentication, wishlist integration, bookings management). |
+| Khoi Nguyen Tran  | Built **Book Inspections** (schedule, manage, cancel inspections) and **Get in Touch with Agent / Enquiries** (contact forms, enquiry DB integration). |
+| Tran Bao Khoi Le  | Implemented **Property Listings** (Buy, Rent, Sold tabs, grid view, filters, pagination) and **Map View** (map integration, pins sync with listings). |
 
-## 🛠 Technology Stack
+🛠 Tech Stack
+- Frontend: HTML, CSS, JavaScript
+- Backend: Node.js, Express
+- Database: SQLite
+- Dev Tools: Nodemon, Azure Pipelines (optional)
 
-### Backend
-- **Node.js** - JavaScript runtime
-- **Express.js** - Web application framework
-- **SQLite3** - Lightweight database
-- **Express Session** - Session management
+✅ Notes / Tips
+- If you reseed often, run: node backend/seed_listings.js to refresh 50+ listings.
+- Default server: http://localhost:3000
+- Images use /Assets/...; ensure the Assets folder is served in app.js.
 
-### Frontend
-- **HTML5** - Markup language
-- **CSS3** - Styling with modern features
-- **Vanilla JavaScript** - Client-side functionality
-- **Responsive Design** - Mobile-first approach
-
-### Development Tools
-- **Nodemon** - Development server with auto-reload
-- **Jest** - Testing framework
-- **Azure Pipelines** - CI/CD pipeline
-
-## 🧪 Testing
-
-Run the test suite:
-
-```bash
-# Run all tests
-npm test
-
-# Run tests with coverage
-npm run test:coverage
-
-# Run specific test file
-npm test -- enquiries.test.js
-```
-
-## 📝 Available Scripts
-
-- `npm start` - Start production server
-- `npm run dev` - Start development server with auto-reload
-- `npm test` - Run test suite
-- `npm run db:seed` - Seed database with sample data
-- `npm run db:reset` - Reset and reseed database
-
-## 👥 Team & Contributors
-
-| Team Member | Role | Responsibilities |
-|-------------|------|------------------|
-| **Dicky Evaldo** | Frontend Developer | Property Search, Filtering, Wishlist Features |
-| **Ron Tran** | Full-Stack Developer | User Authentication, Profile Management, User Experience |
-| **Khoi Nguyen Tran** | Backend Developer | Inspection Booking, Enquiry System, Agent Integration |
-| **Tran Bao Khoi Le** | Frontend Developer | Property Listings, Map Integration, UI/UX Design |
-
-## 🚧 Development Roadmap
-
-### Current Features ✅
-- Property listings with filtering
-- User authentication and profiles
-- Property enquiries and inspections
-- Responsive web design
-- Database integration
-
-### Planned Features 🔄
-- [ ] Advanced map integration
-- [ ] Real-time notifications
-- [ ] Property comparison tool
-- [ ] Mobile application
-- [ ] Payment integration
-- [ ] Advanced analytics dashboard
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
-
-## 📄 License
-
-This project is licensed under the ISC License - see the [LICENSE](LICENSE) file for details.
-
-## 🔧 Configuration
-
-### Environment Variables
-Create a `.env` file in the root directory:
-
-```env
-PORT=3000
-NODE_ENV=development
-SESSION_SECRET=your-secret-key-here
-DB_PATH=./database.db
-```
-
-### Database Schema
-The application uses SQLite with the following main tables:
-- `users` - User account information
-- `listings` - Property listings
-- `enquiries` - Property enquiries
-- `inspections` - Inspection bookings
-
-## 📞 Support
-
-For support, email the development team or create an issue in the GitHub repository.
-
-## 🙏 Acknowledgments
-
-- Built as part of Advanced Software Development coursework
-- Thanks to all team members for their contributions
-- Special thanks to the open-source community for the tools and libraries used
-
----
-
-**Made with ❤️ by the MyHome Development Team**
+Happy hacking! 🎉
