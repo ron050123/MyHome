@@ -33,6 +33,17 @@ steps:
     npx jest --ci --reporters=default --reporters=jest-junit
   displayName: 'Run unit tests (Jest → JUnit)'
 
+# ---------- Tests & Database Setup ----------
+- script: |
+    mkdir -p $(Build.SourcesDirectory)/test-results
+    # Initialize test database
+    node scripts/seed.js
+    # Run tests with initialized DB
+    export JEST_JUNIT_OUTPUT=$(Build.SourcesDirectory)/test-results/junit.xml
+    npx jest --ci --reporters=default --reporters=jest-junit
+  displayName: 'Setup DB and Run Tests'
+  continueOnError: false
+
 # ---------- Package for deploy (lean zip; exclude node_modules/tests/etc.) ----------
 # Stage only deployable files into a temp folder
 - task: CopyFiles@2
@@ -48,6 +59,8 @@ steps:
       !test/**
       !**/*.test.*
       !**/*.spec.*
+      scripts/seed.js
+      database.js
     TargetFolder: '$(Build.ArtifactStagingDirectory)/package'
 
 # Zip the staged folder
