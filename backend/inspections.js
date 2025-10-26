@@ -3,7 +3,7 @@ const express = require("express");
 const router = express.Router();
 const db = require("../database"); // adjust only if your db module is elsewhere
 
-// Ensure table exists
+// Ensure table exists with UNIQUE constraint to prevent double bookings
 db.run(`
   CREATE TABLE IF NOT EXISTS inspections (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -12,11 +12,14 @@ db.run(`
     email TEXT NOT NULL,
     phone TEXT,
     notes TEXT,
-    start_time TEXT NOT NULL,   -- ISO string
-    end_time   TEXT NOT NULL,   -- ISO string
-    created_at TEXT NOT NULL DEFAULT (datetime('now'))
+    start_time TEXT NOT NULL,
+    end_time TEXT NOT NULL,
+    created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE(property_id, start_time)
   )
-`);
+`, (err) => {
+    if (err) console.error('Error creating inspections table:', err);
+});
 
 // GET /api/inspections/slots?propertyId=123&date=YYYY-MM-DD
 router.get("/slots", (req, res) => {
