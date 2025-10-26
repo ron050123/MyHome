@@ -68,21 +68,28 @@ db.serialize(() => {
   // 3. Seed data if empty
   db.get("SELECT COUNT(*) AS c FROM listings", [], (err, row) => {
     if (err) return console.error("Seed check failed:", err);
-    if (row.c > 0) return console.log("Database already seeded ✅");
+    if (row.c > 0) return console.log(`✅ Database already seeded (${row.c} listings found)`);
 
-    const seed = db.prepare(`INSERT INTO listings
-      (status,address,suburb,postcode,state,price,bedrooms,bathrooms,carspaces,type,image)
-      VALUES (?,?,?,?,?,?,?,?,?,?,?)`);
+    console.log("🌱 Seeding database with property listings...");
 
-    // Demo data
-    const rows = [
-      ["rent", "5/15-17 Third Avenue", "Campsie", "2194", "NSW", 400, 2, 1, 1, "Home-Stay", 
-       "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=1600&auto=format&fit=crop"],
-      // ...add more rows as needed...
-    ];
+    // Load comprehensive seed data
+    const seedData = require('./scripts/seed_listings_data');
 
-    rows.forEach(r => seed.run(r));
-    seed.finalize(() => console.log("Seeded demo listings ✅"));
+    const stmt = db.prepare(`
+      INSERT INTO listings
+        (status,address,suburb,postcode,state,price,bedrooms,bathrooms,carspaces,type,image,images)
+      VALUES (?,?,?,?,?,?,?,?,?,?,?,?)
+    `);
+
+    seedData.forEach((r) => {
+      const imagesJson = JSON.stringify(r[11] || []);
+      stmt.run([...r.slice(0, 11), imagesJson]);
+    });
+
+    stmt.finalize((err) => {
+      if (err) console.error("❌ Seed insert failed:", err);
+      else console.log(`✅ Database seeded successfully with ${seedData.length} listings`);
+    });
   });
 });
 
