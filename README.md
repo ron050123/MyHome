@@ -252,6 +252,3 @@ Optimized layouts for:
 ---
 
 Happy hacking! 🎉
-
-**License**: MIT  
-**Contributors**: Welcome! Please see CONTRIBUTING.md for guidelines.
